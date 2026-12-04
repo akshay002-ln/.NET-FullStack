@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2 - CSS Selectors</title>
+    <style>
+        * {
+            font-family: Arial;
+        }
+
+        #title {
+            color: white;
+            background-color: darkblue;
+            text-align: center;
+        }
+
+        h1,
+        p {
+            margin: 10px;
+        }
+
+        p {
+            color: black;
+            font-size: 16px;
+        }
+
+        .box {
+            background-color: #f9f9f9;
+            border: 1px solid black;
+            margin-bottom: 15px;
+        }
+
+        div p {
+            font-size: 16px;
+        }
+
+        div>p {
+            color: darkgreen;
+            font-weight: bold;
+        }
+
+        .desc::first-letter {
+            font-size: 28px;
+            color: red;
+            font-weight: bold;
+        }
+
+        .desc::first-line {
+            color: darkblue;
+        }
+
+        h2+p {
+            background-color: yellow;
+        }
+
+        h2~p {
+            text-decoration: underline;
+        }
+
+        li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        li:last-child {
+            color: red;
+            font-weight: bold;
+        }
+
+        li:nth-child(2) {
+            background-color: lightblue;
+        }
+
+        li::before {
+            content: "* ";
+            color: blue;
+        }
+
+        li::after {
+            content: " - Module";
+            color: gray;
+        }
+
+        input[type="text"] {
+            border: 1px solid black;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus {
+            background-color: lightyellow;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        a {
+            color: blue;
+            font-size: 16px;
+        }
+
+        a:hover {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="title">.NET Full Stack Course</h1>
+
+    <div class="box">
+        <h2>Course Description</h2>
+        <p class="desc">
+            This training program teaches full stack web development starting from HTML and CSS up to C# and ASP.NET
+            Core.
+            Students build web pages and practice coding tasks every day.
+        </p>
+        <p>Duration: 30 days</p>
+        <p>Mode: Offline Training</p>
+    </div>
+
+    <div class="box">
+        <h2>Course List</h2>
+        <ul>
+            <li>HTML5 and CSS3</li>
+            <li>JavaScript</li>
+            <li>C# Programming</li>
+            <li>ASP.NET Core and SQL Server</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h2>Student Details &amp; Registration</h2>
+        <p>Student Name: Chatla Akshay | Roll No: 23481A1239</p>
+        <form action="#" method="post">
+            Name: <input type="text" name="sname" placeholder="Enter your name" required><br><br>
+            Course: <input type="text" name="scourse" placeholder="Enter course name" required><br><br>
+            <button type="submit">Register</button>
+            <button type="reset">Clear</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Links</h2>
+        <a href="task-1-text-properties-colors.html">Task 1 Page</a>
+    </div>
+
+</body>
+
+</html>

@@ -3,7 +3,85 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task 3 - Student Registration Form</title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        input[placeholder~="Enter"] {
+            color: rgb(16, 0, 120);
+            font-style: italic;
+        }
+
+        center>h1 {
+            color: darkblue;
+            text-decoration-line: underline;
+        }
+
+        h1+p {
+            color: rgb(255, 0, 0);
+            font-weight: bold;
+        }
+
+        fieldset {
+            background-color: rgb(194, 183, 183);
+            margin: 10px;
+        }
+
+        fieldset>legend {
+            color: darkblue;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        fieldset label {
+            color: #222222;
+            font-weight: bold;
+        }
+
+        div>button:first-child {
+            background-color: green;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            margin: 8px;
+        }
+
+        div>button:last-of-type {
+            background-color: brown;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            margin: 8px;
+        }
+
+        div>button:hover {
+            transform: scale(1.1);
+            background-color: azure;
+            color: black;
+        }
+
+        fieldset~p {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        center>a:visited {
+            color: cadetblue;
+        }
+
+        center>a:active {
+            color: green;
+        }
+
+        center>a:hover {
+            background-color: yellow;
+            color: red;
+        }
+    </style>
 </head>
 
 <body>
@@ -14,12 +92,12 @@
     </center>
     <hr />
 
-    <form action="task3.html" method="get">
+    <form action="#" method="post">
         <table align="center" width="55%" cellpadding="6">
             <tr>
                 <td>
                     <fieldset>
-                        <legend><b>Personal Information</b></legend>
+                        <legend>Personal Information</legend>
                         <br />
 
                         <label for="fname">Full Name: <font color="red">*</font></label><br />
@@ -92,17 +170,6 @@
                                 <option value="Uttarakhand">Uttarakhand</option>
                                 <option value="West Bengal">West Bengal</option>
                             </optgroup>
-                            <optgroup label="Union Territories">
-                                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                                <option value="Chandigarh">Chandigarh</option>
-                                <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and
-                                    Daman and Diu</option>
-                                <option value="Delhi">Delhi</option>
-                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                                <option value="Ladakh">Ladakh</option>
-                                <option value="Lakshadweep">Lakshadweep</option>
-                                <option value="Puducherry">Puducherry</option>
-                            </optgroup>
                         </select>
                         <br /><br />
 
@@ -116,7 +183,7 @@
                     <br />
 
                     <fieldset>
-                        <legend><b>Academic & Login Details</b></legend>
+                        <legend>Academic &amp; Login Details</legend>
                         <br />
 
                         <label for="qual">Select Qualification: <font color="red">*</font></label><br />
@@ -171,12 +238,14 @@
                     </fieldset>
 
                     <p>
-                        <font color="red">*</font> <b>mandatory fields</b>
+                        <font color="red">*</font> All fields marked with a red star are mandatory.
                     </p>
 
                     <center>
-                        <button type="submit">Register</button>
-                        <button type="reset">Clear</button>
+                        <div>
+                            <button type="submit">Register</button>
+                            <button type="reset">Clear</button>
+                        </div>
                     </center>
                 </td>
             </tr>
@@ -185,8 +254,8 @@
 
     <hr />
     <center>
-        <a href="task2.html">Previous: Task 2</a> |
-        <a href="task4.html">Next: Task 4</a>
+        <a href="../HTML-Tasks/task-2-table.html">Previous: Task 2</a> |
+        <a href="../HTML-Tasks/task-4-multimedia.html">Next: Task 4</a>
     </center>
 
 </body>
