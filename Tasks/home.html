@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+
+<body>
+    <fieldset>
+        <legend>Home Page</legend>
+        <h2>Logged in successfully!</h2>
+        <p id="userDetails"></p>
+        <button onclick="logout()">Logout</button>
+    </fieldset>
+
+    <script>
+        let isLoggedIn = sessionStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn !== "true") {
+            alert("Please login first!");
+            window.location.href = "login.html";
+        } else {
+            let storedUname = localStorage.getItem("Username");
+            let storedRole = localStorage.getItem("role");
+
+            document.getElementById("userDetails").innerText =
+                "Welcome";
+        }
+
+        function logout() {
+            sessionStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

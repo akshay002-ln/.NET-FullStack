@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+
+<body>
+    <form action="">
+        <fieldset>
+            <legend>Register</legend>
+
+            <label for="">Username :</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+            <br><br>
+
+            <label for="">Password :</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <br><br>
+
+            <label for="">Role :</label>
+            <input type="radio" name="role" value="User"> User
+            <input type="radio" name="role" value="Vendor"> Vendor
+            <input type="radio" name="role" value="Admin"> Admin
+            <input type="radio" name="role" value="Super Admin"> Super Admin
+            <br><br>
+
+            <button type="submit" onclick="registerUser(event)">Register</button>
+            <button type="reset">Cancel</button>
+            <br><br>
+
+            <a href="login.html">Already registered? Login here</a>
+        </fieldset>
+    </form>
+
+    <script>
+        let uname = document.getElementById("username");
+        let psw = document.getElementById("password");
+        let roles = document.getElementsByName("role");
+
+        function registerUser(e) {
+            e.preventDefault();
+
+            localStorage.setItem("Username", uname.value);
+            localStorage.setItem("password", psw.value);
+
+            roles.forEach((input) => {
+                if (input.checked) {
+                    localStorage.setItem("role", input.value);
+                }
+            });
+
+            alert("Registered successfully!");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>
