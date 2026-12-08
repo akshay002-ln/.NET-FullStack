@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+let body = document.querySelector("body");
+        fetch("https://dummyjson.com/recipes").then((response) => response.json()).then((data) => {
+            data.recipes.map((recipe) => {
+                console.log(recipe.title);
+
+                let image = document.createElement("img");
+                let container = document.createElement("div");
+                let textContainer = document.createElement("div");
+                let title = document.createElement("h2");
+                let description = document.createElement("p");
+                image.src = recipe.image;
+                title.textContent = recipe.title;
+                description.textContent = recipe.description;
+                textContainer.appendChild(title);
+                textContainer.appendChild(description);
+                container.appendChild(image);
+                container.appendChild(textContainer);
+                body.appendChild(container);
+                //try to project the ingredients and ratings
+                //(today task) go to dummy js website and project the product details like product title, description, ratings, product discount percentage, product price, product catogery, brand, thumbnail and do not project related images only product image like amazon below recommendation images do not display like that only product image
+            });
+        }).catch((error) => {
+            console.log(error);
+        });
+    </script>
+</body>
+
+</html>
