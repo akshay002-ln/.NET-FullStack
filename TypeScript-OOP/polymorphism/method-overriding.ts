@@ -1,4 +1,3 @@
-// 1. Online Payment Application
 class Payment {
     amount: number;
     constructor(amount: number) {

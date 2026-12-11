@@ -1,4 +1,3 @@
-// University Management System
 class Person {
     name: string;
     age: number;
