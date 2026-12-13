@@ -1,0 +1,1 @@
+{"version":3,"file":"Department.d.ts","sourceRoot":"","sources":["../../src/models/Department.ts"],"names":[],"mappings":"AAAA,qBAAa,UAAU;IACnB,MAAM,EAAE,MAAM,CAAC;IACf,QAAQ,EAAE,MAAM,CAAC;IACjB,MAAM,EAAE,MAAM,EAAE,CAAC;IAEjB,YAAY,MAAM,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM,EAAE,MAAM,EAAE,MAAM,EAAE,EAI7D;IAED,WAAW,IAAI,IAAI,CAElB;CACJ"}

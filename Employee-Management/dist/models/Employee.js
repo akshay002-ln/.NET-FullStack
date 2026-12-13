@@ -1,0 +1,40 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const LogClass_1 = require("../decorators/LogClass");
+const Required_1 = require("../decorators/Required");
+let Employee = class Employee {
+    constructor(empId, name, email, salary, isActive, address, phone) {
+        this.empId = empId;
+        this.name = name;
+        this.email = email;
+        this.salary = salary;
+        this.isActive = isActive;
+        this.address = address;
+        if (phone !== undefined) {
+            this.phone = phone;
+        }
+    }
+    display() {
+        console.log(this.empId, this.name, this.email, this.salary, this.isActive, this.address.city);
+    }
+};
+__decorate([
+    Required_1.Required
+], Employee.prototype, "empId", void 0);
+__decorate([
+    Required_1.Required
+], Employee.prototype, "name", void 0);
+__decorate([
+    Required_1.Required
+], Employee.prototype, "email", void 0);
+Employee = __decorate([
+    LogClass_1.LogClass
+], Employee);
+exports.default = Employee;
+//# sourceMappingURL=Employee.js.map
