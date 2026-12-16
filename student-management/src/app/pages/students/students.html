@@ -1,0 +1,14 @@
+<h1>Students List ({{selectedDept}})</h1>
+
+<div class="btn">
+  <a routerLink="/students">All</a>
+  <a routerLink="/students" [queryParams]="{ department: 'CSE' }">CSE</a>
+  <a routerLink="/students" [queryParams]="{ department: 'ECE' }">ECE</a>
+  <a routerLink="/students" [queryParams]="{ department: 'IT' }">IT</a>
+</div>
+
+<div class="container">
+  @for (item of allStudents; track item) {
+    <app-student-card [student]="item"></app-student-card>
+  }
+</div>

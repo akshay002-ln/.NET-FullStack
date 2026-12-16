@@ -1,0 +1,20 @@
+<h1>Student Details</h1>
+
+@if (studentDetails) {
+  <div class="card">
+    <img [src]="studentDetails.profilePic" alt="">
+    <h2>Name: {{studentDetails.name}}</h2>
+    <p>ID: {{studentDetails.id}}</p>
+    <p>Roll No: {{studentDetails.rollNo}}</p>
+    <p>Department: {{studentDetails.department}}</p>
+    <p>Email: {{studentDetails.email}}</p>
+    <p>Phone: {{studentDetails.phoneNo}}</p>
+    <p>Marks: {{studentDetails.marks}}</p>
+    <a routerLink="/students">Back to Students</a>
+  </div>
+} @else {
+  <div class="card">
+    <h2>Student Not Found</h2>
+    <a routerLink="/students">Back to Students</a>
+  </div>
+}

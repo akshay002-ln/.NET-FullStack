@@ -1,0 +1,12 @@
+.about-container {
+  padding: 40px;
+  margin: 30px;
+  background-color: rosybrown;
+  border-radius: 20px;
+  text-align: center;
+}
+
+h1, p {
+  margin-bottom: 15px;
+  font-style: italic;
+}

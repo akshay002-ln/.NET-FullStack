@@ -1,0 +1,35 @@
+h1 {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.card {
+  background-color: burlywood;
+  padding: 40px;
+  border-radius: 30px;
+  width: 350px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+img {
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+}
+
+a {
+  margin-top: 10px;
+  padding: 10px 25px;
+  background-color: blue;
+  color: aliceblue;
+  text-decoration: none;
+  font-weight: bold;
+  font-style: italic;
+  border-radius: 10px;
+}
