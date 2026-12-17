@@ -1,0 +1,1522 @@
+﻿=== FILE TREE ===
+angular.json
+package.json
+tsconfig.app.json
+tsconfig.json
+tsconfig.spec.json
+.vscode\extensions.json
+.vscode\launch.json
+.vscode\tasks.json
+src\index.html
+src\main.ts
+src\styles.css
+src\app\app.config.ts
+src\app\app.css
+src\app\app.html
+src\app\app.routes.ts
+src\app\app.spec.ts
+src\app\app.ts
+src\app\components\not-found\not-found.css
+src\app\components\not-found\not-found.html
+src\app\components\not-found\not-found.spec.ts
+src\app\components\not-found\not-found.ts
+src\app\components\unauthorized\unauthorized.css
+src\app\components\unauthorized\unauthorized.html
+src\app\components\unauthorized\unauthorized.spec.ts
+src\app\components\unauthorized\unauthorized.ts
+src\app\guards\user-auth-guard.spec.ts
+src\app\guards\user-auth-guard.ts
+src\app\model\ProductModel.ts
+src\app\pages\about\about.css
+src\app\pages\about\about.html
+src\app\pages\about\about.spec.ts
+src\app\pages\about\about.ts
+src\app\pages\cart\cart.css
+src\app\pages\cart\cart.html
+src\app\pages\cart\cart.spec.ts
+src\app\pages\cart\cart.ts
+src\app\pages\contact\contact.css
+src\app\pages\contact\contact.html
+src\app\pages\contact\contact.spec.ts
+src\app\pages\contact\contact.ts
+src\app\pages\dashboard\dashboard.css
+src\app\pages\dashboard\dashboard.html
+src\app\pages\dashboard\dashboard.spec.ts
+src\app\pages\dashboard\dashboard.ts
+src\app\pages\login\login.css
+src\app\pages\login\login.html
+src\app\pages\login\login.spec.ts
+src\app\pages\login\login.ts
+src\app\pages\products\products.css
+src\app\pages\products\products.html
+src\app\pages\products\products.spec.ts
+src\app\pages\products\products.ts
+src\app\pages\profile\profile.css
+src\app\pages\profile\profile.html
+src\app\pages\profile\profile.spec.ts
+src\app\pages\profile\profile.ts
+src\app\pages\profile\privacy\privacy.css
+src\app\pages\profile\privacy\privacy.html
+src\app\pages\profile\privacy\privacy.spec.ts
+src\app\pages\profile\privacy\privacy.ts
+src\app\pages\profile\settings\settings.css
+src\app\pages\profile\settings\settings.html
+src\app\pages\profile\settings\settings.spec.ts
+src\app\pages\profile\settings\settings.ts
+src\app\pages\profile\theme\theme.css
+src\app\pages\profile\theme\theme.html
+src\app\pages\profile\theme\theme.spec.ts
+src\app\pages\profile\theme\theme.ts
+src\app\pages\register\register.css
+src\app\pages\register\register.html
+src\app\pages\register\register.spec.ts
+src\app\pages\register\register.ts
+src\app\types\ProductType.ts
+
+
+===== FILE: angular.json =====
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": "b19429de-4c1d-4df9-a458-df558742e9b5"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "alphamart": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "alphamart:build:production"
+            },
+            "development": {
+              "buildTarget": "alphamart:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}
+
+
+
+===== FILE: package.json =====
+{
+  "name": "alphamart",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.1",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
+
+
+===== FILE: tsconfig.app.json =====
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
+
+
+
+===== FILE: tsconfig.json =====
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}
+
+
+
+===== FILE: tsconfig.spec.json =====
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "src/**/*.spec.ts"
+  ]
+}
+
+
+
+===== FILE: .vscode\extensions.json =====
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
+  "recommendations": ["angular.ng-template"]
+}
+
+
+
+===== FILE: .vscode\launch.json =====
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ng serve",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: start",
+      "url": "http://localhost:4200/"
+    },
+    {
+      "name": "ng test",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: test",
+      "url": "http://localhost:9876/debug.html"
+    }
+  ]
+}
+
+
+
+===== FILE: .vscode\tasks.json =====
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?LinkId=733558
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Changes detected"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation (complete|failed)"
+          }
+        }
+      }
+    },
+    {
+      "type": "npm",
+      "script": "test",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Changes detected"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation (complete|failed)"
+          }
+        }
+      }
+    }
+  ]
+}
+
+
+
+===== FILE: src\index.html =====
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alphamart</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <main-component></main-component>
+</body>
+</html>
+
+
+
+===== FILE: src\main.ts =====
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));
+
+
+
+===== FILE: src\styles.css =====
+/* You can add global styles to this file, and also import other style files */
+*{
+  margin: 0;
+
+}
+
+
+
+===== FILE: src\app\app.config.ts =====
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes)
+  ]
+};
+
+
+
+===== FILE: src\app\app.css =====
+
+nav{
+  background-image: linear-gradient(goldenrod, black);
+}
+nav>ol{
+  height: 70px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  list-style-type:none;
+}
+nav>ol>li{
+  background-color: aliceblue;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+nav>ol>li>a{
+  font-size: 22px;
+  text-decoration: none;
+  color: black;
+  font-style: italic;
+  font-weight: bold;
+  text-shadow: 4px 4px 4px black;
+}
+
+
+
+===== FILE: src\app\app.html =====
+<nav>
+  <ol>
+    <li> <a routerLink="/login"> Login </a> </li>
+    <li> <a routerLink="/"> Register </a> </li>
+    <li> <a routerLink="/dashboard"> Dashboard </a> </li>
+    <li> <a routerLink="/about"> About </a> </li>
+    <li> <a [routerLink]="['/product',14]" [queryParams]="{
+    min:1000,
+    max:20000
+  } "> Product </a> </li>
+    <li> <a routerLink="/cart"> Cart</a> </li>
+    <li> <a routerLink="/contact"> Contact</a> </li>
+    <li> <a routerLink="/profile"> Profile</a> </li>
+  </ol>
+</nav>
+
+<router-outlet></router-outlet>
+
+
+
+===== FILE: src\app\app.routes.ts =====
+import { Routes } from '@angular/router';
+import { Register } from './pages/register/register';
+import { Login } from './pages/login/login';
+import { About } from './pages/about/about';
+import { Contact } from './pages/contact/contact';
+import { Products } from './pages/products/products';
+import { Cart } from './pages/cart/cart';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { userAuthGuard } from './guards/user-auth-guard';
+import { Unauthorized } from './components/unauthorized/unauthorized';
+import { NotFound } from './components/not-found/not-found';
+import { Profile } from './pages/profile/profile';
+import { Settings } from './pages/profile/settings/settings';
+import { Privacy } from './pages/profile/privacy/privacy';
+import { Theme } from './pages/profile/theme/theme';
+
+export const routes: Routes = [
+  {path: "", redirectTo: "login", pathMatch:'full'},
+  {path:"login", component:Login},
+  {path:"register" , component:Register},
+  {path:"about", component:About},
+  {path:"contact",
+    canActivate:[userAuthGuard],
+    data:{role:["user"]},
+    component:Contact},
+  {path:"product/:id", component:Products},
+  {path:"cart", component:Cart},
+
+
+    {path:"profile", canActivate: [userAuthGuard], data: {role:["admin"]},
+    children :[
+      {path: "settings", component:Settings},
+      {path: "privacy", component:Privacy},
+      {path: "theme", component:Theme},
+    ], component: Profile
+  },
+
+
+  {
+    path:"dashboard",
+    canActivate:[userAuthGuard],
+    data:{role:["admin"]},
+    component:Dashboard},
+  {path: "unauthorized", component: Unauthorized},
+  {path: "**", component: NotFound}
+];
+
+
+
+===== FILE: src\app\app.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    })
+      .compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, alphamart');
+  });
+});
+
+
+
+===== FILE: src\app\app.ts =====
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+
+@Component({
+  imports: [RouterLink, RouterOutlet],
+  selector: 'main-component',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly title = signal('ecommerce');
+}
+
+
+
+===== FILE: src\app\components\not-found\not-found.css =====
+div{
+  padding: 40px;
+  border-radius: 20px;
+  margin: 20px;
+  border: 20px solid red;
+  background-color: rgba(192, 48, 48, alpha);
+}
+
+h1,p{
+  text-align: center;
+  font-style: italic;
+}
+
+
+
+===== FILE: src\app\components\not-found\not-found.html =====
+<div>
+  <h1>404: Page Not found</h1>
+  <p>please check url path ..page not found</p>
+</div>
+
+
+
+===== FILE: src\app\components\not-found\not-found.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NotFound } from './not-found';
+
+describe('NotFound', () => {
+  let component: NotFound;
+  let fixture: ComponentFixture<NotFound>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [NotFound],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(NotFound);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\components\not-found\not-found.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-not-found',
+  styleUrl: './not-found.css',
+  templateUrl: './not-found.html',
+})
+export class NotFound {}
+
+
+
+===== FILE: src\app\components\unauthorized\unauthorized.css =====
+div{
+  padding: 40px;
+  border-radius: 20px;
+  margin: 20px;
+  border: 20px solid red;
+  background-color: rgba(192, 48, 48, alpha);
+}
+
+h1,p{
+  text-align: center;
+  font-style: italic;
+}
+
+
+
+===== FILE: src\app\components\unauthorized\unauthorized.html =====
+<div>
+  <h1>401: Access Denied</h1>
+  <p> unauthorized user can not access this page</p>
+</div>
+
+
+
+===== FILE: src\app\components\unauthorized\unauthorized.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Unauthorized } from './unauthorized';
+
+describe('Unauthorized', () => {
+  let component: Unauthorized;
+  let fixture: ComponentFixture<Unauthorized>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Unauthorized],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Unauthorized);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\components\unauthorized\unauthorized.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-unauthorized',
+  styleUrl: './unauthorized.css',
+  templateUrl: './unauthorized.html',
+})
+export class Unauthorized {}
+
+
+
+===== FILE: src\app\guards\user-auth-guard.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { CanActivateFn } from '@angular/router';
+import { userAuthGuard } from './user-auth-guard';
+
+describe('userAuthGuard', () => {
+  const executeGuard: CanActivateFn = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => userAuthGuard(...guardParameters));
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+  });
+
+  it('should be created', () => {
+    expect(executeGuard).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\guards\user-auth-guard.ts =====
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+
+export const userAuthGuard: CanActivateFn = (route, state) => {
+
+  const router = inject(Router)
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  const allowedRoles = route.data['role'] as string[]
+
+  if (!token) {
+    return router.createUrlTree(["/login"]);
+  }
+
+  if (role && allowedRoles.includes(role)) {
+    return true;
+  }
+
+  return router.createUrlTree(["/unauthorized"]);
+};
+
+
+
+===== FILE: src\app\model\ProductModel.ts =====
+import { ProductType } from "../types/ProductType";
+export const productData:ProductType[] = [
+  { id: 1, name: "laptop", brand: "HP", price: 75000, ratings: "â­â­â­", description: "Good Product", imageSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLhEaxlijWOFOcZFOEqPfRf18WnQ9GuiRdnLj09MLVQ&s=10" },
+  { id: 2, name: "smartphone", brand: "Samsung", price: 25000, ratings: "â­â­â­â­", description: "Excellent smartphone", imageSrc: "https://placehold.co/300x300?text=Smartphone" },
+  { id: 3, name: "headphones", brand: "Sony", price: 3500, ratings: "â­â­â­â­â­", description: "High quality sound", imageSrc: "https://placehold.co/300x300?text=Headphones" },
+  { id: 4, name: "smartwatch", brand: "Noise", price: 2999, ratings: "â­â­â­â­", description: "Stylish smartwatch", imageSrc: "https://placehold.co/300x300?text=Smartwatch" },
+  { id: 5, name: "tablet", brand: "Apple", price: 45000, ratings: "â­â­â­â­â­", description: "Premium tablet", imageSrc: "https://placehold.co/300x300?text=Tablet" },
+  { id: 6, name: "keyboard", brand: "Logitech", price: 1500, ratings: "â­â­â­â­", description: "Comfortable wireless keyboard", imageSrc: "https://placehold.co/300x300?text=Keyboard" },
+  { id: 7, name: "mouse", brand: "Dell", price: 799, ratings: "â­â­â­â­", description: "Smooth wireless mouse", imageSrc: "https://placehold.co/300x300?text=Mouse" },
+  { id: 8, name: "monitor", brand: "LG", price: 12000, ratings: "â­â­â­â­â­", description: "Full HD display monitor", imageSrc: "https://placehold.co/300x300?text=Monitor" },
+  { id: 9, name: "speaker", brand: "JBL", price: 4500, ratings: "â­â­â­â­", description: "Powerful Bluetooth speaker", imageSrc: "https://placehold.co/300x300?text=Speaker" },
+  { id: 10, name: "camera", brand: "Canon", price: 55000, ratings: "â­â­â­â­â­", description: "Professional digital camera", imageSrc: "https://placehold.co/300x300?text=Camera" },
+  { id: 11, name: "television", brand: "Sony", price: 65000, ratings: "â­â­â­â­â­", description: "Smart LED television", imageSrc: "https://placehold.co/300x300?text=Television" },
+  { id: 12, name: "refrigerator", brand: "Samsung", price: 32000, ratings: "â­â­â­â­", description: "Energy efficient refrigerator", imageSrc: "https://placehold.co/300x300?text=Refrigerator" },
+  { id: 13, name: "washing machine", brand: "Whirlpool", price: 22000, ratings: "â­â­â­â­", description: "Fully automatic washing machine", imageSrc: "https://placehold.co/300x300?text=Washing+Machine" },
+  { id: 14, name: "air conditioner", brand: "Voltas", price: 38000, ratings: "â­â­â­â­â­", description: "Powerful cooling AC", imageSrc: "https://placehold.co/300x300?text=AC" },
+  { id: 15, name: "microwave", brand: "IFB", price: 8500, ratings: "â­â­â­â­", description: "Easy cooking microwave oven", imageSrc: "https://placehold.co/300x300?text=Microwave" },
+  { id: 16, name: "power bank", brand: "Ambrane", price: 1299, ratings: "â­â­â­â­", description: "Fast charging power bank", imageSrc: "https://placehold.co/300x300?text=Power+Bank" },
+  { id: 17, name: "earbuds", brand: "boAt", price: 1999, ratings: "â­â­â­â­â­", description: "Wireless Bluetooth earbuds", imageSrc: "https://placehold.co/300x300?text=Earbuds" },
+  { id: 18, name: "printer", brand: "HP", price: 9500, ratings: "â­â­â­â­", description: "All in one inkjet printer", imageSrc: "https://placehold.co/300x300?text=Printer" },
+  { id: 19, name: "router", brand: "TP-Link", price: 1800, ratings: "â­â­â­â­", description: "High speed WiFi router", imageSrc: "https://placehold.co/300x300?text=Router" },
+  { id: 20, name: "gaming console", brand: "Sony", price: 55000, ratings: "â­â­â­â­â­", description: "Next generation gaming console", imageSrc: "https://placehold.co/300x300?text=Gaming+Console" },
+  { id: 21, name: "office chair", brand: "Green Soul", price: 8500, ratings: "â­â­â­â­", description: "Ergonomic office chair", imageSrc: "https://placehold.co/300x300?text=Office+Chair" },
+  { id: 22, name: "backpack", brand: "Skybags", price: 1800, ratings: "â­â­â­â­", description: "Durable everyday backpack", imageSrc: "https://placehold.co/300x300?text=Backpack" },
+  { id: 23, name: "running shoes", brand: "Nike", price: 4500, ratings: "â­â­â­â­â­", description: "Comfortable running shoes", imageSrc: "https://placehold.co/300x300?text=Running+Shoes" },
+  { id: 24, name: "t-shirt", brand: "Puma", price: 999, ratings: "â­â­â­â­", description: "Premium cotton t-shirt", imageSrc: "https://placehold.co/300x300?text=T-Shirt" },
+  { id: 25, name: "jeans", brand: "Levis", price: 2499, ratings: "â­â­â­â­â­", description: "Classic denim jeans", imageSrc: "https://placehold.co/300x300?text=Jeans" },
+  { id: 26, name: "sunglasses", brand: "Ray-Ban", price: 5500, ratings: "â­â­â­â­â­", description: "Premium stylish sunglasses", imageSrc: "https://placehold.co/300x300?text=Sunglasses" },
+  { id: 27, name: "wrist watch", brand: "Fossil", price: 7500, ratings: "â­â­â­â­", description: "Elegant wrist watch", imageSrc: "https://placehold.co/300x300?text=Watch" },
+  { id: 28, name: "wallet", brand: "Wildcraft", price: 899, ratings: "â­â­â­â­", description: "Genuine leather wallet", imageSrc: "https://placehold.co/300x300?text=Wallet" },
+  { id: 29, name: "water bottle", brand: "Milton", price: 599, ratings: "â­â­â­â­â­", description: "Insulated stainless steel bottle", imageSrc: "https://placehold.co/300x300?text=Water+Bottle" },
+  { id: 30, name: "coffee maker", brand: "Philips", price: 4999, ratings: "â­â­â­â­", description: "Automatic coffee maker", imageSrc: "https://placehold.co/300x300?text=Coffee+Maker" },
+  { id: 31, name: "air fryer", brand: "Philips", price: 4999, ratings: "â­â­â­â­â­", description: "Healthy oil-free cooking appliance", imageSrc: "https://placehold.co/300x300?text=Air+Fryer" },
+  { id: 32, name: "electric kettle", brand: "Prestige", price: 1299, ratings: "â­â­â­â­", description: "Fast boiling electric kettle", imageSrc: "https://placehold.co/300x300?text=Electric+Kettle" },
+  { id: 33, name: "mixer grinder", brand: "Bajaj", price: 3200, ratings: "â­â­â­â­", description: "Powerful kitchen mixer grinder", imageSrc: "https://placehold.co/300x300?text=Mixer+Grinder" },
+  { id: 34, name: "induction stove", brand: "Prestige", price: 2800, ratings: "â­â­â­â­â­", description: "Energy efficient induction cooktop", imageSrc: "https://placehold.co/300x300?text=Induction+Stove" },
+  { id: 35, name: "ceiling fan", brand: "Havells", price: 2500, ratings: "â­â­â­â­", description: "High speed ceiling fan", imageSrc: "https://placehold.co/300x300?text=Ceiling+Fan" },
+  { id: 36, name: "table lamp", brand: "Philips", price: 1100, ratings: "â­â­â­â­", description: "Modern LED table lamp", imageSrc: "https://placehold.co/300x300?text=Table+Lamp" },
+  { id: 37, name: "tripod", brand: "Digitek", price: 1800, ratings: "â­â­â­â­â­", description: "Adjustable camera tripod", imageSrc: "https://placehold.co/300x300?text=Tripod" },
+  { id: 38, name: "microphone", brand: "Fifine", price: 3500, ratings: "â­â­â­â­â­", description: "Clear audio recording microphone", imageSrc: "https://placehold.co/300x300?text=Microphone" },
+  { id: 39, name: "webcam", brand: "Logitech", price: 2800, ratings: "â­â­â­â­", description: "Full HD webcam", imageSrc: "https://placehold.co/300x300?text=Webcam" },
+  { id: 40, name: "external hard drive", brand: "Seagate", price: 5500, ratings: "â­â­â­â­â­", description: "Portable data storage device", imageSrc: "https://placehold.co/300x300?text=Hard+Drive" },
+  { id: 41, name: "SSD", brand: "Samsung", price: 6500, ratings: "â­â­â­â­â­", description: "High speed solid state drive", imageSrc: "https://placehold.co/300x300?text=SSD" },
+  { id: 42, name: "RAM", brand: "Kingston", price: 3200, ratings: "â­â­â­â­", description: "High performance memory module", imageSrc: "https://placehold.co/300x300?text=RAM" },
+  { id: 43, name: "graphics card", brand: "NVIDIA", price: 35000, ratings: "â­â­â­â­â­", description: "Powerful graphics processing unit", imageSrc: "https://placehold.co/300x300?text=Graphics+Card" },
+  { id: 44, name: "projector", brand: "Epson", price: 28000, ratings: "â­â­â­â­", description: "High resolution multimedia projector", imageSrc: "https://placehold.co/300x300?text=Projector" },
+  { id: 45, name: "fitness band", brand: "Fitbit", price: 3999, ratings: "â­â­â­â­", description: "Smart fitness tracking band", imageSrc: "https://placehold.co/300x300?text=Fitness+Band" },
+  { id: 46, name: "electric shaver", brand: "Philips", price: 2200, ratings: "â­â­â­â­â­", description: "Rechargeable electric shaver", imageSrc: "https://placehold.co/300x300?text=Shaver" },
+  { id: 47, name: "hair dryer", brand: "Havells", price: 1500, ratings: "â­â­â­â­", description: "Quick drying hair dryer", imageSrc: "https://placehold.co/300x300?text=Hair+Dryer" },
+  { id: 48, name: "vacuum cleaner", brand: "Eureka Forbes", price: 7500, ratings: "â­â­â­â­â­", description: "Powerful home vacuum cleaner", imageSrc: "https://placehold.co/300x300?text=Vacuum+Cleaner" },
+  { id: 49, name: "smart bulb", brand: "Wipro", price: 799, ratings: "â­â­â­â­", description: "WiFi enabled smart LED bulb", imageSrc: "https://placehold.co/300x300?text=Smart+Bulb" },
+  { id: 50, name: "gaming mouse", brand: "Razer", price: 2999, ratings: "â­â­â­â­â­", description: "High precision gaming mouse", imageSrc: "https://placehold.co/300x300?text=Gaming+Mouse" }
+];
+
+
+
+===== FILE: src\app\pages\about\about.css =====
+
+
+===== FILE: src\app\pages\about\about.html =====
+<p>about works!</p>
+
+
+
+===== FILE: src\app\pages\about\about.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { About } from './about';
+
+describe('About', () => {
+  let component: About;
+  let fixture: ComponentFixture<About>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [About],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(About);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\about\about.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-about',
+  styleUrl: './about.css',
+  templateUrl: './about.html',
+})
+export class About {}
+
+
+
+===== FILE: src\app\pages\cart\cart.css =====
+
+
+===== FILE: src\app\pages\cart\cart.html =====
+<p>cart works!</p>
+
+
+
+===== FILE: src\app\pages\cart\cart.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Cart } from './cart';
+
+describe('Cart', () => {
+  let component: Cart;
+  let fixture: ComponentFixture<Cart>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Cart],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Cart);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\cart\cart.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-cart',
+  styleUrl: './cart.css',
+  templateUrl: './cart.html',
+})
+export class Cart {}
+
+
+
+===== FILE: src\app\pages\contact\contact.css =====
+
+
+===== FILE: src\app\pages\contact\contact.html =====
+<p>contact works!</p>
+
+
+
+===== FILE: src\app\pages\contact\contact.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Contact } from './contact';
+
+describe('Contact', () => {
+  let component: Contact;
+  let fixture: ComponentFixture<Contact>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Contact],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Contact);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\contact\contact.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-contact',
+  styleUrl: './contact.css',
+  templateUrl: './contact.html',
+})
+export class Contact {}
+
+
+
+===== FILE: src\app\pages\dashboard\dashboard.css =====
+
+
+===== FILE: src\app\pages\dashboard\dashboard.html =====
+<p>dashboard works!</p>
+
+
+
+===== FILE: src\app\pages\dashboard\dashboard.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Dashboard } from './dashboard';
+
+describe('Dashboard', () => {
+  let component: Dashboard;
+  let fixture: ComponentFixture<Dashboard>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Dashboard],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Dashboard);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\dashboard\dashboard.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-dashboard',
+  styleUrl: './dashboard.css',
+  templateUrl: './dashboard.html',
+})
+export class Dashboard {}
+
+
+
+===== FILE: src\app\pages\login\login.css =====
+.login-container {
+  padding: 30px;
+  margin: 40px;
+  background-color: rosybrown;
+}
+
+
+
+===== FILE: src\app\pages\login\login.html =====
+<div class="login-container">
+  <h1>Login</h1>
+  <label for="">Username:</label>
+  <input type="text" [(ngModel)]="userDetails.username" placeholder="Enter username">
+  <br><br>
+
+  <label for="">Password:</label>
+  <input type="password" [(ngModel)]="userDetails.password" placeholder="Enter Password">
+  <br><br>
+
+  <label for="">Role : </label>
+  <select [(ngModel)]="userDetails.role">
+    <option value="NA">Choose Role</option>
+    <option value="admin">admin</option>
+    <option value="user">user</option>
+  </select>
+
+  <br><br>
+
+  <button (click)="handleSubmit()">login</button>
+  <button>Cancel</button>
+</div>
+
+
+
+===== FILE: src\app\pages\login\login.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Login } from './login';
+
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Login],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Login);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\login\login.ts =====
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms'
+import { Router } from '@angular/router';
+@Component({
+  imports: [FormsModule],
+  selector: 'app-login',
+  styleUrl: './login.css',
+  templateUrl: './login.html',
+})
+export class Login {
+
+  userDetails = {
+    username: "",
+    password: "",
+    role: ""
+  }
+  route = inject(Router)
+
+  handleSubmit() {
+    console.log(this.userDetails);
+    localStorage.setItem("token", "ggdgasdvas");
+    localStorage.setItem("role", this.userDetails.role);
+
+    if (this.userDetails.role.includes('admin')) {
+      setTimeout(() => {
+        this.route.navigate(["/dashboard"])
+      }, 300);
+    }
+  }
+}
+
+
+
+===== FILE: src\app\pages\products\products.css =====
+.container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin: 20px 40px;
+}
+
+img {
+  height: 350px;
+  width: 250px;
+}
+h1 {
+  text-align: center;
+}
+
+.card {
+  background-color: burlywood;
+  padding: 40px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  font-style: italic;
+}
+label {
+  font-size: 20px;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.btn button{
+  padding: 10px 30px;
+  background-color: blue;
+  color: aliceblue;
+  font-size: 20px;
+  font-weight: bold;
+  font-style: italic;
+  border: none;
+  border-radius: 10px;
+
+}
+
+
+
+===== FILE: src\app\pages\products\products.html =====
+<h1>Product Details</h1>
+
+<div class="btn">
+  <h2>Filter Products based on Price :</h2>
+  <button (click)="applyFilters()">Apply Filters</button>
+</div>
+
+<div class="container">
+  <div class="product-table">
+    <table border="1" [cellPadding]="10" [cellSpacing]="0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Brand</th>
+          <th>Price</th>
+          <th>Ratings</th>
+          <th>Description</th>
+          <th>
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of allProducts; track item) {
+        <tr>
+          <td>{{item.name}}</td>
+          <td>{{item.brand}}</td>
+          <td>{{item.price}}</td>
+          <td>{{item.ratings}}</td>
+          <td>{{item.description}}</td>
+          <td>
+            <button>Edit</button>
+            <button>Cancel</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img [src]=[productDetails.imageSrc] alt="">
+    </div>
+    <div class="card-body">
+
+      <h1>Name: {{productDetails.name}}</h1>
+      <h1>Brand: {{productDetails.brand}}</h1>
+      <h1>Price: {{productDetails.price}}</h1>
+      <h1>Ratings: {{productDetails.ratings}}</h1>
+
+    </div>
+    <div class="card-footer">
+      <p>
+        {{productDetails.description}}
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+===== FILE: src\app\pages\products\products.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Products } from './products';
+
+describe('Products', () => {
+  let component: Products;
+  let fixture: ComponentFixture<Products>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Products],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Products);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\products\products.ts =====
+import { Component, inject } from '@angular/core';
+import { productData } from './../../model/ProductModel';
+import { ProductType } from '../../types/ProductType';
+import { ActivatedRoute } from '@angular/router';
+@Component({
+  imports: [],
+  selector: 'app-products',
+  styleUrl: './products.css',
+  templateUrl: './products.html',
+})
+export class Products {
+  activatedRoute;
+  paramsId: any;
+  productDetails: ProductType | any;
+  allProducts = productData;
+
+  constructor() {
+    this.activatedRoute = inject(ActivatedRoute);
+    this.paramsId = Number(this.activatedRoute.snapshot.paramMap.get('id'))
+
+
+    productData.map((item) => {
+      if (item.id == this.paramsId) {
+        this.productDetails = item;
+      }
+    })
+  }
+
+
+
+  applyFilters() {
+    const { min, max } = this.activatedRoute.snapshot.queryParams;
+    console.log(min);
+    console.log(max);
+
+    this.allProducts = this.allProducts.filter((item) => {
+      if (Number(item.price) >= min && Number(item.price )<= max) {
+        return item;
+      }
+      return 0;
+    })
+  }
+
+}
+
+
+
+===== FILE: src\app\pages\profile\profile.css =====
+.container {
+  display: flex;
+  align-items: baseline;
+  height: 100vh;
+}
+
+ol {
+  list-style: none;
+  height: 100vh;
+  line-height: 2;
+  align-items: center;
+}
+
+ol > li:last-child{
+  margin: 260px 0px;
+}
+ol > li {
+  margin: 20px 0px;
+  border-radius: 10px;
+  width: 100px;
+  text-align: center;
+  background-image: linear-gradient(powderblue, white);
+}
+a {
+  text-decoration: none;
+}
+
+.container > div:first-child {
+  background-color: palevioletred;
+  width: 190px;
+}
+
+
+
+===== FILE: src\app\pages\profile\profile.html =====
+<div class="container">
+  <div class="sub-container">
+    <ol>
+      <li> <a routerLink="/profile/settings">Setting</a> </li>
+      <li> <a routerLink="/profile/privacy">Privacy and Security</a> </li>
+      <li> <a routerLink="/profile/theme">Theme</a> </li>
+      <li> <a (click)="logout()">logout</a> </li>
+    </ol>
+  </div>
+  <div class="sub-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+
+
+===== FILE: src\app\pages\profile\profile.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Profile } from './profile';
+
+describe('Profile', () => {
+  let component: Profile;
+  let fixture: ComponentFixture<Profile>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Profile],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Profile);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\profile\profile.ts =====
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet, Router } from '@angular/router';
+
+@Component({
+  imports: [RouterLink, RouterOutlet],
+  selector: 'app-profile',
+  styleUrl: './profile.css',
+  templateUrl: './profile.html',
+})
+export class Profile {
+  route = inject(Router);
+  logout() {
+    localStorage.removeItem("token")
+    localStorage.removeItem("role")
+    this.route.navigate(["/login"])
+  }
+}
+
+
+
+===== FILE: src\app\pages\profile\privacy\privacy.css =====
+
+
+===== FILE: src\app\pages\profile\privacy\privacy.html =====
+<p>privacy works!</p>
+
+
+
+===== FILE: src\app\pages\profile\privacy\privacy.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Privacy } from './privacy';
+
+describe('Privacy', () => {
+  let component: Privacy;
+  let fixture: ComponentFixture<Privacy>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Privacy],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Privacy);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\profile\privacy\privacy.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-privacy',
+  styleUrl: './privacy.css',
+  templateUrl: './privacy.html',
+})
+export class Privacy {}
+
+
+
+===== FILE: src\app\pages\profile\settings\settings.css =====
+
+
+===== FILE: src\app\pages\profile\settings\settings.html =====
+<p>settings works!</p>
+
+
+
+===== FILE: src\app\pages\profile\settings\settings.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Settings } from './settings';
+
+describe('Settings', () => {
+  let component: Settings;
+  let fixture: ComponentFixture<Settings>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Settings],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Settings);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\profile\settings\settings.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-settings',
+  styleUrl: './settings.css',
+  templateUrl: './settings.html',
+})
+export class Settings {}
+
+
+
+===== FILE: src\app\pages\profile\theme\theme.css =====
+
+
+===== FILE: src\app\pages\profile\theme\theme.html =====
+<p>theme works!</p>
+
+
+
+===== FILE: src\app\pages\profile\theme\theme.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Theme } from './theme';
+
+describe('Theme', () => {
+  let component: Theme;
+  let fixture: ComponentFixture<Theme>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Theme],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Theme);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\profile\theme\theme.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-theme',
+  styleUrl: './theme.css',
+  templateUrl: './theme.html',
+})
+export class Theme {}
+
+
+
+===== FILE: src\app\pages\register\register.css =====
+
+
+===== FILE: src\app\pages\register\register.html =====
+<div class="login-container">
+  hello register page
+</div>
+
+
+
+===== FILE: src\app\pages\register\register.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Register } from './register';
+
+describe('Register', () => {
+  let component: Register;
+  let fixture: ComponentFixture<Register>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Register],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Register);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+
+
+===== FILE: src\app\pages\register\register.ts =====
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-register',
+  styleUrl: './register.css',
+  templateUrl: './register.html',
+})
+export class Register {}
+
+
+
+===== FILE: src\app\types\ProductType.ts =====
+export interface ProductType{
+  id: number,
+  name: string,
+  price:number,
+  brand:string,
+  ratings:string,
+  description:string,
+  imageSrc:string,
+}
+

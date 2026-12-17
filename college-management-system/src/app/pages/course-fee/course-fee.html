@@ -1,0 +1,56 @@
+<h1 class="text-center fw-bold fst-italic">Course Fee List</h1>
+<div class="container p-5">
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="bg-primary text-light border border-danger text-center">Slno</th>
+        <th class="bg-primary text-light border border-danger text-center">Course Name</th>
+        <th class="bg-primary text-light border border-danger text-center">Duration</th>
+        <th class="bg-primary text-light border border-danger text-center">Fee</th>
+        <th class="bg-primary text-light border border-danger text-center">Status</th>
+        <th class="bg-primary text-light border border-danger text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (index of allCourseFees; track index) {
+        <tr [ngSwitch]="index.status">
+          <ng-container *ngSwitchCase="'Paid'">
+            <td class="bg-success-subtle border border-black text-center">{{ index.id }}</td>
+            <td class="bg-success-subtle border border-black text-center">{{ index.courseName }}</td>
+            <td class="bg-success-subtle border border-black text-center">{{ index.duration }}</td>
+            <td class="bg-success-subtle border border-black text-center">{{ index.fee }}</td>
+            <td class="bg-success-subtle border border-black text-center">{{ index.status }}</td>
+            <td class="bg-success-subtle border border-black text-center">
+              <button class="btn btn-warning">Edit</button>
+              <button class="btn btn-danger mx-2">Delete</button>
+            </td>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'Pending'">
+            <td class="bg-danger-subtle border border-black text-center">{{ index.id }}</td>
+            <td class="bg-danger-subtle border border-black text-center">{{ index.courseName }}</td>
+            <td class="bg-danger-subtle border border-black text-center">{{ index.duration }}</td>
+            <td class="bg-danger-subtle border border-black text-center">{{ index.fee }}</td>
+            <td class="bg-danger-subtle border border-black text-center">{{ index.status }}</td>
+            <td class="bg-danger-subtle border border-black text-center">
+              <button class="btn btn-warning">Edit</button>
+              <button class="btn btn-danger mx-2">Delete</button>
+            </td>
+          </ng-container>
+
+          <ng-container *ngSwitchDefault>
+            <td class="bg-light border border-black text-center">{{ index.id }}</td>
+            <td class="bg-light border border-black text-center">{{ index.courseName }}</td>
+            <td class="bg-light border border-black text-center">{{ index.duration }}</td>
+            <td class="bg-light border border-black text-center">{{ index.fee }}</td>
+            <td class="bg-light border border-black text-center">{{ index.status }}</td>
+            <td class="bg-light border border-black text-center">
+              <button class="btn btn-warning">Edit</button>
+              <button class="btn btn-danger mx-2">Delete</button>
+            </td>
+          </ng-container>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

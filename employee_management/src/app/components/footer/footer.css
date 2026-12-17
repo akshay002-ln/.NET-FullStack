@@ -1,0 +1,9 @@
+footer {
+  background-image: linear-gradient(black, goldenrod);
+  color: aliceblue;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  font-style: italic;
+  font-weight: bold;
+}

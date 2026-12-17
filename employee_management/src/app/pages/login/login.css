@@ -1,0 +1,10 @@
+.login-container {
+  padding: 30px;
+  margin: 40px;
+  background-color: lightgreen;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}

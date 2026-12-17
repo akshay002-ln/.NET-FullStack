@@ -1,4 +1,5 @@
-import { User } from "./decorator/Login.js";
-let u1 = new User();
-u1.login;
+// 
+import { AdminDashboard, UserDashBoard } from "./decorator/RoleBasedAccess.js";
+new AdminDashboard().display();
+new UserDashBoard().display();
 //# sourceMappingURL=app.js.map

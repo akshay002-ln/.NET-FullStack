@@ -1,0 +1,9 @@
+<nav>
+  <ol>
+    <li *ngIf="role == 'ADMIN'"> <a routerLink="/admin/dashboard">Admin Dashboard</a> </li>
+    <li *ngIf="role == 'ADMIN'"> <a routerLink="/admin/employees">Employee List</a> </li>
+    <li *ngIf="role == 'EMPLOYEE'"> <a routerLink="/employee/dashboard">Employee Dashboard</a> </li>
+    <li *ngIf="!token"> <a routerLink="/login">Login</a> </li>
+    <li *ngIf="token"> <a (click)="logout()">Logout</a> </li>
+  </ol>
+</nav>

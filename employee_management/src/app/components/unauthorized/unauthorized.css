@@ -1,0 +1,19 @@
+div {
+  padding: 40px;
+  border-radius: 20px;
+  margin: 20px;
+  border: 20px solid red;
+  background-color: rgba(192, 48, 48, 0.2);
+}
+
+h1, p {
+  text-align: center;
+  font-style: italic;
+}
+
+.btn-box {
+  text-align: center;
+  border: none;
+  background-color: transparent;
+  padding: 10px;
+}

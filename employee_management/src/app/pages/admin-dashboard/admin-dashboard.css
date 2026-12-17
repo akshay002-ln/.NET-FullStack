@@ -1,0 +1,14 @@
+h1 {
+  text-align: center;
+  font-style: italic;
+  margin: 20px;
+}
+
+.card {
+  background-color: burlywood;
+  padding: 30px;
+  border-radius: 20px;
+  width: 250px;
+  margin: 20px auto;
+  text-align: center;
+}

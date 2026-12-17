@@ -1,0 +1,16 @@
+<div class="login-container">
+  <h1>Login</h1>
+
+  <p class="error" *ngIf="errorMessage != ''">{{ errorMessage }}</p>
+
+  <label for="">Email:</label>
+  <input type="text" [(ngModel)]="userDetails.email" placeholder="Enter email">
+  <br><br>
+
+  <label for="">Password:</label>
+  <input type="password" [(ngModel)]="userDetails.password" placeholder="Enter Password">
+  <br><br>
+
+  <button (click)="handleSubmit()">login</button>
+  <button>Cancel</button>
+</div>

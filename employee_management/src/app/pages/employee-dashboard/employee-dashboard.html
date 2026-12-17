@@ -1,0 +1,35 @@
+<h1>Welcome {{ employeeProfile.name }}</h1>
+
+<div class="card">
+  <h3>Profile Details</h3>
+  <p>Name: {{ employeeProfile.name }}</p>
+  <p>Email: {{ employeeProfile.email }}</p>
+  <p>Department: {{ employeeProfile.department }}</p>
+  <p>Role: {{ employeeProfile.role }}</p>
+</div>
+
+<h2>Assigned Tasks</h2>
+<div class="task-table">
+  <table border="1" [cellPadding]="10" [cellSpacing]="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Task</th>
+        <th>Due Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of allTasks">
+        <td>{{ task.id }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.dueDate }}</td>
+        <td [ngSwitch]="task.status">
+          <span *ngSwitchCase="'Pending'" style="color: orange; font-weight: bold;">Pending</span>
+          <span *ngSwitchCase="'In Progress'" style="color: blue; font-weight: bold;">In Progress</span>
+          <span *ngSwitchCase="'Completed'" style="color: green; font-weight: bold;">Completed</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
