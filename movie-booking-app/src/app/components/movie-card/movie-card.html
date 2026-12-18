@@ -1,0 +1,88 @@
+<div class="card h-100 movie-card" appMovieHighlight [appTrendingMovie]="movie.rating">
+  <img [src]="movie.poster" class="card-img-top" [alt]="movie.name">
+
+  <div class="card-body">
+    <span
+      class="badge mb-2"
+      [ngClass]="{
+        'bg-success': movie.status == 'Now Showing',
+        'bg-warning text-dark': movie.status == 'Coming Soon',
+        'bg-danger': movie.status == 'Housefull'
+      }"
+    >
+      {{ movie.status }}
+    </span>
+
+    <span *ngIf="movie.rating >= 8.5" class="badge bg-dark text-warning ms-1">Trending</span>
+
+    <h5 class="card-title">{{ movie.name | uppercase }}</h5>
+    <p class="mb-1"><strong>Language:</strong> {{ movie.language | lowercase }}</p>
+    <p class="mb-1"><strong>Genre:</strong> {{ movie.genre | titlecase }}</p>
+    <p class="card-text">{{ movie.description | slice:0:100 }}...</p>
+    <p class="mb-1"><strong>Release Date:</strong> {{ movie.releaseDate | date:'dd-MM-yyyy' }}</p>
+    <p class="mb-1"><strong>Duration:</strong> {{ movie.duration | duration }}</p>
+
+    <p class="mb-1">
+      <strong>Rating:</strong>
+      <span [ngStyle]="{ color: movie.rating >= 8 ? 'green' : movie.rating >= 5 ? 'orange' : 'red' }">
+        {{ movie.rating | number:'1.1-1' }}
+      </span>
+    </p>
+
+    <p class="mb-1">
+      <strong>Price:</strong>
+      <span [ngStyle]="{ color: movie.discountPercentage >= 0.2 ? 'green' : movie.discountPercentage > 0 ? 'blue' : 'black' }">
+        {{ movie.ticketPrice | discountPrice:movie.discountPercentage | currency:'INR' }}
+      </span>
+      <span class="badge bg-info text-dark ms-1">{{ movie.discountPercentage | percent }} OFF</span>
+    </p>
+
+    <p class="mb-1"><strong>Show Timings:</strong></p>
+    <div class="mb-2">
+      <span *ngFor="let time of movie.showTimings" class="badge bg-secondary me-1 mb-1">
+        {{ time }}
+      </span>
+    </div>
+
+    <p class="mb-1"><strong>Seats:</strong> {{ movie.availableSeats }} / {{ movie.totalSeats }}</p>
+    <div class="progress mb-2">
+      <div
+        class="progress-bar"
+        [style.width.%]="getPercent()"
+        [ngClass]="{
+          'bg-success': getPercent() > 50,
+          'bg-warning': getPercent() >= 20 && getPercent() <= 50,
+          'bg-danger': getPercent() < 20
+        }"
+      >
+        {{ getPercent() }}%
+      </div>
+    </div>
+
+    <div [ngSwitch]="movie.status">
+      <p *ngSwitchCase="'Now Showing'" class="text-success fw-bold mb-0">Book Your Tickets</p>
+      <p *ngSwitchCase="'Coming Soon'" class="text-warning fw-bold mb-0">Releasing Soon</p>
+      <p *ngSwitchCase="'Housefull'" class="text-danger fw-bold mb-0">Tickets Unavailable</p>
+    </div>
+  </div>
+
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <button
+      *ngIf="movie.status == 'Now Showing' && movie.availableSeats > 0"
+      class="btn btn-primary btn-sm"
+      (click)="book()"
+    >
+      Book Now
+    </button>
+
+    <span *ngIf="movie.availableSeats == 0 && movie.status != 'Coming Soon'" class="badge bg-danger">
+      Sold Out
+    </span>
+
+    <span *ngIf="movie.status == 'Coming Soon'" class="badge bg-warning text-dark">
+      Advance Booking Not Started
+    </span>
+
+    <button class="btn btn-dark btn-sm ms-auto" (click)="showInfo()">Details</button>
+  </div>
+</div>

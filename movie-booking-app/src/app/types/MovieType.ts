@@ -1,0 +1,17 @@
+export interface MovieType {
+  id: number,
+  name: string,
+  poster: string,
+  language: string,
+  genre: string,
+  description: string,
+  releaseDate: string,
+  duration: number,
+  ticketPrice: number,
+  discountPercentage: number,
+  rating: number,
+  availableSeats: number,
+  totalSeats: number,
+  status: string,
+  showTimings: string[],
+}
