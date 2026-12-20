@@ -1,0 +1,41 @@
+<div class="card h-100 show-card">
+  <img
+    [src]="show.image?.medium || 'https://placehold.co/300x420?text=No+Image'"
+    class="card-img-top"
+    [alt]="show.name"
+    loading="lazy"
+  >
+
+  <div class="card-body d-flex flex-column">
+    <span
+      class="badge mb-2 align-self-start"
+      [ngClass]="{
+        'bg-success': show.status == 'Running',
+        'bg-danger': show.status == 'Ended',
+        'bg-warning text-dark': show.status == 'To Be Determined',
+        'bg-info text-dark': show.status == 'In Development',
+        'bg-secondary': !show.status
+      }"
+    >
+      {{ show.status | showStatus }}
+    </span>
+
+    <h5 class="card-title fw-bold">{{ show.name }}</h5>
+    <p class="mb-1"><strong>Language:</strong> {{ show.language || 'N/A' }}</p>
+    <p class="mb-1"><strong>Genres:</strong> {{ show.genres | genreFormat }}</p>
+    <p class="mb-1">
+      <strong>Rating:</strong>
+      <span *ngIf="show.rating?.average !== null && show.rating?.average !== undefined; else noRating">
+        {{ show.rating?.average | number:'1.1-1' }} ({{ show.rating?.average | ratingStatus }})
+      </span>
+      <ng-template #noRating>
+        {{ null | ratingStatus }}
+      </ng-template>
+    </p>
+    <p class="mb-3"><strong>Runtime:</strong> {{ show.runtime | runtimeFormat }}</p>
+
+    <button class="btn btn-primary mt-auto" [routerLink]="['/shows', show.id]">
+      View Details
+    </button>
+  </div>
+</div>

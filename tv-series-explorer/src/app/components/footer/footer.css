@@ -1,0 +1,13 @@
+footer {
+  background-color: black;
+  color: aliceblue;
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+
+footer a {
+  color: goldenrod;
+  text-decoration: none;
+  font-weight: bold;
+}

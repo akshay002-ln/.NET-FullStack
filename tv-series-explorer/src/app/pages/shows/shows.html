@@ -1,0 +1,88 @@
+<div class="container">
+  <h1>TV Shows Explorer</h1>
+
+  <form class="row g-2 mb-3 justify-content-center" (ngSubmit)="onSearch()">
+    <div class="col-12 col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        name="searchText"
+        [(ngModel)]="searchText"
+        placeholder="Search TV shows (example: batman)..."
+      >
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    <div class="col-auto">
+      <button type="button" class="btn btn-secondary" (click)="resetAll()">Reset</button>
+    </div>
+  </form>
+
+  <div class="row g-3 mb-4 filter-box">
+    <div class="col-6 col-md-3">
+      <label class="form-label fw-bold">Language</label>
+      <select class="form-select" [(ngModel)]="selectedLanguage" (change)="filterShows()">
+        <option value="All">All Languages</option>
+        <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label fw-bold">Genre</label>
+      <select class="form-select" [(ngModel)]="selectedGenre" (change)="filterShows()">
+        <option value="All">All Genres</option>
+        <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label fw-bold">Rating</label>
+      <select class="form-select" [(ngModel)]="selectedRating" (change)="filterShows()">
+        <option value="All">All Ratings</option>
+        <option value="9+">9 and above (Outstanding)</option>
+        <option value="8-9">8 to below 9 (Excellent)</option>
+        <option value="6-8">6 to below 8 (Good)</option>
+        <option value="below6">Below 6 (Average)</option>
+        <option value="notRated">Not Rated</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label fw-bold">Status</label>
+      <select class="form-select" [(ngModel)]="selectedStatus" (change)="filterShows()">
+        <option value="All">All Status</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+        <option value="In Development">In Development</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 fw-bold">Loading TV shows...</p>
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && filteredShows.length == 0" class="alert alert-warning text-center">
+    <h4>No Shows Found</h4>
+    <p class="mb-0">Try another search word or change your filters.</p>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && filteredShows.length > 0" class="mb-2 text-end">
+    <span class="badge bg-dark">Total Shows: {{ filteredShows.length }}</span>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && filteredShows.length > 0" class="row g-4">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let item of filteredShows">
+      <app-show-card [show]="item"></app-show-card>
+    </div>
+  </div>
+</div>

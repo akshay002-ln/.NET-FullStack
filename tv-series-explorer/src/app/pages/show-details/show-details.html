@@ -1,0 +1,81 @@
+<p>show-details works!</p>
+<div class="container">
+  <h1>Show Details</h1>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 fw-bold">Loading show details...</p>
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+    <br>
+    <a class="btn btn-dark mt-2" routerLink="/shows">Back to TV Shows</a>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && showDetails" class="details-card row g-4 align-items-center">
+    <div class="col-12 col-md-4 text-center">
+      <img
+        [src]="showDetails.image?.original || showDetails.image?.medium || 'https://placehold.co/350x500?text=No+Image'"
+        class="img-fluid rounded"
+        [alt]="showDetails.name"
+      >
+    </div>
+
+    <div class="col-12 col-md-8">
+      <span
+        class="badge mb-2"
+        [ngClass]="{
+          'bg-success': showDetails.status == 'Running',
+          'bg-danger': showDetails.status == 'Ended',
+          'bg-warning text-dark': showDetails.status == 'To Be Determined',
+          'bg-info text-dark': showDetails.status == 'In Development',
+          'bg-secondary': !showDetails.status
+        }"
+      >
+        {{ showDetails.status | showStatus }}
+      </span>
+
+      <h2 class="fw-bold">{{ showDetails.name | uppercase }}</h2>
+      <p>{{ showDetails.summary | shortDescription:500 }}</p>
+
+      <p class="mb-1"><strong>Language:</strong> {{ showDetails.language || 'N/A' }}</p>
+      <p class="mb-1"><strong>Genres:</strong> {{ showDetails.genres | genreFormat }}</p>
+      <p class="mb-1">
+        <strong>Rating:</strong>
+        <span *ngIf="showDetails.rating?.average !== null && showDetails.rating?.average !== undefined; else noRating">
+          {{ showDetails.rating?.average | number:'1.1-1' }} / 10 ({{ showDetails.rating?.average | ratingStatus }})
+        </span>
+        <ng-template #noRating>
+          {{ null | ratingStatus }}
+        </ng-template>
+      </p>
+      <p class="mb-1"><strong>Runtime:</strong> {{ showDetails.runtime | runtimeFormat }}</p>
+      <p class="mb-1">
+        <strong>Premiered Date:</strong>
+        {{ showDetails.premiered ? (showDetails.premiered | date:'dd-MM-yyyy') : 'N/A' }}
+      </p>
+      <p class="mb-3">
+        <strong>Official Website:</strong>
+        <a
+          *ngIf="showDetails.officialSite; else noSite"
+          [href]="showDetails.officialSite"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Official Site
+        </a>
+        <ng-template #noSite>Not Available</ng-template>
+      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" [routerLink]="['/shows', showDetails.id, 'episodes']">
+          View Episodes
+        </button>
+        <button class="btn btn-dark" routerLink="/shows">Back to TV Shows</button>
+      </div>
+    </div>
+  </div>
+</div>
