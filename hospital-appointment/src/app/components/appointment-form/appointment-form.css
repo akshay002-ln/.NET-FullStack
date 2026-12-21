@@ -1,0 +1,10 @@
+.form-box {
+  background-color: burlywood;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+button {
+  font-weight: bold;
+  font-style: italic;
+}

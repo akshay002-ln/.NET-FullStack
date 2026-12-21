@@ -1,0 +1,9 @@
+.appointment-card {
+  background-color: burlywood;
+  border-radius: 15px;
+}
+
+button {
+  font-weight: bold;
+  font-style: italic;
+}

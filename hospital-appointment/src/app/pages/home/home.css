@@ -1,0 +1,22 @@
+.home-box {
+  background-color: burlywood;
+  padding: 40px 25px;
+  margin-top: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+h1, p {
+  font-style: italic;
+}
+
+img {
+  max-height: 340px;
+  object-fit: cover;
+}
+
+button {
+  font-weight: bold;
+  font-style: italic;
+  border-radius: 10px;
+}

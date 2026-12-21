@@ -1,0 +1,30 @@
+<div class="list-box">
+  <h3 class="text-center fst-italic mb-3">Appointments List</h3>
+
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-sm-7">
+      <input  type="text"  class="form-control"  [(ngModel)]="searchText"  placeholder="Search by patient name...">
+    </div>
+
+    <div class="col-12 col-sm-5">
+      <select class="form-select" [(ngModel)]="selectedDepartment">
+        <option *ngFor="let dept of departments" [value]="dept">
+          {{ dept == 'All' ? 'All Departments' : dept }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="getFilteredAppointments().length == 0" class="alert alert-warning text-center">
+    <h5 class="mb-0">No Appointments Found</h5>
+  </div>
+
+  <div *ngIf="getFilteredAppointments().length > 0" class="row g-3">
+    <div class="col-12 col-md-6" *ngFor="let item of getFilteredAppointments()">
+      <app-appointment-card
+        [appointment]="item"
+        (cancelClicked)="onCancel($event)"
+      ></app-appointment-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="container">
+  <div class="home-box">
+    <h1>Welcome to {{ hospitalName }}</h1>
+    <p class="lead">{{ tagline }}</p>
+    <img [src]="hospitalImage" [alt]="hospitalName" class="img-fluid rounded mb-3">
+    <p>{{ description }}</p>
+    <p class="fw-bold">{{ timings }}</p>
+    <button class="btn btn-primary btn-lg" routerLink="/appointments">
+      Book Appointment
+    </button>
+  </div>
+</div>

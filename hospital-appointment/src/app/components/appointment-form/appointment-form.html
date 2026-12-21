@@ -1,0 +1,145 @@
+<div class="form-box">
+  <h3 class="text-center fst-italic mb-3">Book New Appointment</h3>
+
+  <div class="alert alert-info py-2 mb-3">
+    <strong>Live Preview:</strong> {{ appointment.patientName || 'Enter patient name...' }}
+  </div>
+
+  <form #bookingForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Patient Name</label>
+      <input  type="text"  class="form-control"  name="patientName"  #patientNameInput  #patientName="ngModel"  [(ngModel)]="appointment.patientName"  required  minlength="3"  placeholder="Enter patient name">
+      <div class="text-danger small mt-1" *ngIf="patientName.invalid && patientName.touched">
+        <span *ngIf="patientName.errors?.['required']">Patient name is required.</span>
+        <span *ngIf="patientName.errors?.['minlength']">Minimum 3 characters required.</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Email</label>
+      <input  type="email"  class="form-control"  name="email"  #email="ngModel"  [(ngModel)]="appointment.email"  required  email  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"  placeholder="Enter email address">
+      <div class="text-danger small mt-1" *ngIf="email.invalid && email.touched">
+        <span *ngIf="email.errors?.['required']">Email is required.</span>
+        <span *ngIf="!email.errors?.['required'] && (email.errors?.['email'] || email.errors?.['pattern'])">
+          Enter a valid email format.
+        </span>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-12 col-sm-7">
+        <label class="form-label fw-bold">Phone Number</label>
+        <input  type="text"  class="form-control"  name="phone"  #phone="ngModel"  [(ngModel)]="appointment.phone"  required  pattern="^[0-9]{10}$"  maxlength="10"  placeholder="10 digit phone number">
+        <div class="text-danger small mt-1" *ngIf="phone.invalid && phone.touched">
+          <span *ngIf="phone.errors?.['required']">Phone number is required.</span>
+          <span *ngIf="phone.errors?.['pattern']">Phone number must be exactly 10 digits.</span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-5">
+        <label class="form-label fw-bold">Age</label>
+        <input  type="number"  class="form-control"  name="age"  #age="ngModel"  [(ngModel)]="appointment.age"  required  min="1"  max="120"  placeholder="Age">
+        <div class="text-danger small mt-1" *ngIf="age.invalid && age.touched">
+          <span *ngIf="age.errors?.['required']">Age is required.</span>
+          <span *ngIf="age.errors?.['min'] || age.errors?.['max']">Age must be between 1 and 120.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold d-block">Gender</label>
+      <div class="form-check form-check-inline">
+        <input  class="form-check-input"  type="radio"  name="gender"  id="male"  value="Male"  #gender="ngModel"  [(ngModel)]="appointment.gender"  required>
+        <label class="form-check-label" for="male">Male</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input  class="form-check-input"  type="radio"  name="gender"  id="female"  value="Female"  [(ngModel)]="appointment.gender"  required>
+        <label class="form-check-label" for="female">Female</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input  class="form-check-input"  type="radio"  name="gender"  id="other"  value="Other"  [(ngModel)]="appointment.gender"  required>
+        <label class="form-check-label" for="other">Other</label>
+      </div>
+      <div class="text-danger small mt-1" *ngIf="gender.invalid && gender.touched">
+        <span>Please select gender.</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Department</label>
+      <select  class="form-select"  name="department"  #department="ngModel"  [(ngModel)]="appointment.department"  (change)="onDepartmentChange()"  required>
+        <option value="">Select Department</option>
+        <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+      </select>
+      <div class="text-danger small mt-1" *ngIf="department.invalid && department.touched">
+        <span>Please select a department.</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Doctor Name</label>
+      <select  class="form-select"  name="doctorName"  #doctorName="ngModel"  [(ngModel)]="appointment.doctorName"  [disabled]="!appointment.department"  required>
+        <option value="">Select Doctor</option>
+        <option *ngFor="let doc of filteredDoctors" [value]="doc.name">{{ doc.name }}</option>
+      </select>
+      <div class="text-danger small mt-1" *ngIf="doctorName.invalid && doctorName.touched">
+        <span>Please select a doctor.</span>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-12 col-sm-6">
+        <label class="form-label fw-bold">Appointment Date</label>
+        <input  type="date"  class="form-control"  name="appointmentDate"  #appointmentDate="ngModel"  [(ngModel)]="appointment.appointmentDate"  [min]="todayDate"  required>
+        <div class="text-danger small mt-1" *ngIf="appointmentDate.touched">
+          <span *ngIf="appointmentDate.errors?.['required']">Appointment date is required.</span>
+          <span *ngIf="!appointmentDate.errors?.['required'] && isPastDate()">
+            Past dates are not allowed.
+          </span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <label class="form-label fw-bold">Appointment Time</label>
+        <input  type="time"  class="form-control"  name="appointmentTime"  #appointmentTime="ngModel"  [(ngModel)]="appointment.appointmentTime"  required>
+        <div class="text-danger small mt-1" *ngIf="appointmentTime.invalid && appointmentTime.touched">
+          <span>Appointment time is required.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Reason for Visit</label>
+      <textarea  class="form-control"  name="reason"  rows="3"  #reason="ngModel"  [(ngModel)]="appointment.reason"  required  minlength="10"  placeholder="Describe symptoms or reason for visit"></textarea>
+      <div class="text-danger small mt-1" *ngIf="reason.invalid && reason.touched">
+        <span *ngIf="reason.errors?.['required']">Reason for visit is required.</span>
+        <span *ngIf="reason.errors?.['minlength']">Minimum 10 characters required.</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <div class="form-check">
+        <input  class="form-check-input"  type="checkbox"  name="terms"  id="terms"  #terms="ngModel"  [(ngModel)]="appointment.terms"  required>
+        <label class="form-check-label" for="terms">
+          I agree to the Terms and Conditions
+        </label>
+      </div>
+      <div class="text-danger small mt-1" *ngIf="terms.invalid && terms.touched">
+        <span>You must accept terms and conditions.</span>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="bookingForm.invalid || isPastDate()"
+      >
+        Submit
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="resetAppointmentForm()">
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,28 @@
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-4">
+    <div class="card text-white bg-primary text-center summary-card">
+      <div class="card-body">
+        <h5 class="card-title">Total Appointments</h5>
+        <h2>{{ getTotal() }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <div class="card text-white bg-success text-center summary-card">
+      <div class="card-body">
+        <h5 class="card-title">Confirmed Appointments</h5>
+        <h2>{{ getConfirmed() }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <div class="card text-white bg-danger text-center summary-card">
+      <div class="card-body">
+        <h5 class="card-title">Cancelled Appointments</h5>
+        <h2>{{ getCancelled() }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
