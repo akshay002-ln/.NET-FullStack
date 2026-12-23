@@ -1,0 +1,15 @@
+D:\.NET FullStack\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+D:\.NET FullStack\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+D:\.NET FullStack\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+D:\.NET FullStack\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+D:\.NET FullStack\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+D:\.NET FullStack\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
