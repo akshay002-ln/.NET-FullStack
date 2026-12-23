@@ -1,0 +1,22 @@
+body {
+  background-color: #faf6ee;
+}
+
+.top-bar {
+  background-color: black;
+  border-bottom: 3px solid goldenrod;
+}
+
+.box-head {
+  background-color: burlywood;
+  color: black;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.err {
+  color: red;
+  font-size: 13px;
+  font-weight: bold;
+  font-style: italic;
+}

@@ -1,0 +1,56 @@
+<a routerLink="/applications" class="btn btn-dark mb-3">Back to Applications</a>
+
+@if (!app) {
+  <div class="alert alert-danger fw-bold">Application Not Found</div>
+} @else {
+  <div class="card mb-3">
+    <div class="card-header box-head">
+      {{ app.personalInformation.fullName | titlecase }} ({{ app.id }})
+    </div>
+    <div class="card-body">
+      <p><b>Email:</b> {{ app.personalInformation.email }}</p>
+      <p><b>Phone:</b> {{ app.personalInformation.phoneNumber | maskPhone }}</p>
+      <p><b>DOB:</b> {{ app.personalInformation.dateOfBirth | date : 'dd-MMM-yyyy' }} | <b>Gender:</b> {{ app.personalInformation.gender }}</p>
+      <p><b>Address:</b> {{ app.personalInformation.address }}, {{ app.personalInformation.city | uppercase }} - {{ app.personalInformation.pinCode }}</p>
+      <p><b>Username:</b> {{ app.username }} | <b>Mode:</b> {{ app.mode }} | <b>Submitted:</b> {{ app.submittedAt | date : 'short' }}</p>
+      <hr>
+      <p><b>Qualification:</b> {{ app.educationalInformation.qualification }} ({{ app.educationalInformation.specialization }})</p>
+      <p><b>College:</b> {{ app.educationalInformation.collegeName }} | <b>Year:</b> {{ app.educationalInformation.graduationYear }} | <b>Percentage:</b> {{ app.educationalInformation.percentage }}%</p>
+      <hr>
+      <p><b>Role:</b> {{ app.professionalInformation.jobRole }}</p>
+      <p><b>Experience:</b> {{ app.professionalInformation.experienceType | experienceStatus : app.professionalInformation.yearsOfExperience }}</p>
+      @if (app.professionalInformation.experienceType === 'Experienced') {
+        <p><b>Previous Company:</b> {{ app.professionalInformation.previousCompany }} | <b>Notice Period:</b> {{ app.professionalInformation.noticePeriod }}</p>
+      }
+      <p><b>Expected Salary:</b> {{ app.professionalInformation.expectedSalary | salaryFormat }} | <b>Location:</b> {{ app.professionalInformation.preferredLocation }}</p>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header box-head">Technical Skills</div>
+    <div class="card-body">
+      @for (s of app.skills; track $index) {
+        <span class="badge bg-dark me-2 fs-6">{{ s.skillName }} - {{ s.proficiencyLevel }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header box-head">Project Details</div>
+    <div class="card-body">
+      @if (app.projects.length === 0) {
+        <p class="mb-0">No projects added.</p>
+      }
+      @for (pr of app.projects; track $index) {
+        <div class="border rounded p-2 mb-2">
+          <h6 class="fw-bold">{{ pr.projectTitle }}</h6>
+          <p class="mb-1"><b>Tech:</b> {{ pr.technologiesUsed }}</p>
+          <p class="mb-1">{{ pr.projectDescription }}</p>
+          @if (pr.githubUrl) {
+            <a [href]="pr.githubUrl" target="_blank">{{ pr.githubUrl }}</a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

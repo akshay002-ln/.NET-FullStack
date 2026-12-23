@@ -1,0 +1,55 @@
+<h2 class="fw-bold fst-italic mb-3">Applications List</h2>
+
+<div class="row g-2 mb-3">
+  <div class="col-md-6">
+    <input class="form-control" [formControl]="search" placeholder="Search by name...">
+  </div>
+  <div class="col-md-6">
+    <select class="form-select" [formControl]="role">
+      <option value="">All Roles</option>
+      @for (r of roles; track r) { <option [value]="r">{{ r }}</option> }
+    </select>
+  </div>
+</div>
+
+@if (list.length === 0) {
+  <div class="alert alert-warning text-center fw-bold">No Applications Found</div>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Qualification</th>
+          <th>Job Role</th>
+          <th>Experience</th>
+          <th>Skills</th>
+          <th>Expected Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of list; track a.id) {
+          <tr>
+            <td>{{ a.personalInformation.fullName }}</td>
+            <td>{{ a.personalInformation.email }}</td>
+            <td>{{ a.educationalInformation.qualification }}</td>
+            <td>{{ a.professionalInformation.jobRole }}</td>
+            <td>{{ a.professionalInformation.experienceType | experienceStatus : a.professionalInformation.yearsOfExperience }}</td>
+            <td>
+              @for (s of a.skills; track $index) {
+                <span class="badge bg-dark me-1">{{ s.skillName }}</span>
+              }
+            </td>
+            <td>{{ a.professionalInformation.expectedSalary | salaryFormat }}</td>
+            <td>
+              <a [routerLink]="['/applications', a.id]" class="btn btn-sm btn-primary me-1">View Details</a>
+              <button class="btn btn-sm btn-danger" (click)="remove(a.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
